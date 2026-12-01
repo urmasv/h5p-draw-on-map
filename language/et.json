@@ -1,0 +1,225 @@
+{
+  "semantics": [
+    {
+      "label": "Taustapilt",
+      "description": "Kaart või pilt, mis on ühine kõigile ülesannetele."
+    },
+    {
+      "label": "Taustapildi kuvamine",
+      "fields": [
+        {
+          "label": "Pildi laius",
+          "description": "Kui lai taustapilt mängija alal kuvatakse.",
+          "options": [
+            {
+              "label": "Täislaius (100%)"
+            },
+            {
+              "label": "Protsent tööala laiusest"
+            },
+            {
+              "label": "Kindel laius pikslites"
+            }
+          ]
+        },
+        {
+          "label": "Laius (% tööalast)",
+          "description": "Kasutatakse, kui laiuse režiim on 'Protsent'."
+        },
+        {
+          "label": "Laius (pikslit)",
+          "description": "Kasutatakse, kui laiuse režiim on 'Kindel laius pikslites'."
+        },
+        {
+          "label": "Lisa vertikaalne kerija",
+          "description": "Piira pildi kõrgust ja luba õppijal vertikaalselt kerida."
+        },
+        {
+          "label": "Kerija kõrgus (pikslit)",
+          "description": "Suurim nähtav kõrgus, kui vertikaalne kerija on sees."
+        }
+      ]
+    },
+    {
+      "label": "Sissejuhatus",
+      "description": "Valikuline sissejuhatus, mida näidatakse kõigi ülesannete kohal."
+    },
+    {
+      "label": "Ülesanded",
+      "entity": "ülesanne",
+      "field": {
+        "label": "Ülesanne",
+        "fields": [
+          {
+            "label": "Töökorraldus",
+            "description": "Näidatakse õppijale, kui see ülesanne on aktiivne, nt „Joonista rahvuspargi piir“."
+          },
+          {
+            "label": "Lisa objektide loend",
+            "description": "Lisa töökorraldusele automaatselt selle ülesande kaasatud objektide nimed (komadega eraldatult). Peidetud objekte ei loetleta."
+          },
+          {
+            "label": "Kujundi lahus olevad osad on üks tervik, üks objekt",
+            "description": "Kõik selle ülesande kujundid (osad) loetakse üheks objektiks (nt mitmest lahus osast koosnev riik)."
+          },
+          {
+            "label": "Objektitüüp",
+            "options": [
+              {
+                "label": "Punktid"
+              },
+              {
+                "label": "Jooned"
+              },
+              {
+                "label": "Polügoonid"
+              }
+            ]
+          },
+          {
+            "label": "Objektid",
+            "description": "Märgi üks või mitu valitud tüüpi näidislahendust. Õppija joonistab sama arvu kujundeid ja hinnatakse kattuvust."
+          }
+        ]
+      }
+    },
+    {
+      "label": "Käitumise seaded",
+      "fields": [
+        {
+          "label": "Liikumine ülesannete vahel",
+          "description": "Vaba lubab õppijal lahendada ülesandeid suvalises järjekorras; kindel sunnib esimesest viimaseni.",
+          "options": [
+            {
+              "label": "Vaba järjekord"
+            },
+            {
+              "label": "Kindel järjekord (esimesest viimaseni)"
+            }
+          ]
+        },
+        {
+          "label": "Kaardiala kursor",
+          "description": "Hiirekursor, mis kuvatakse kaardi kohal vastamise ajal.",
+          "options": [
+            {
+              "label": "Nool (tavaline)"
+            },
+            {
+              "label": "Sihik (rist)"
+            }
+          ]
+        },
+        {
+          "label": "Hindamine objekti kohta",
+          "options": [
+            {
+              "label": "Õige/vale kattuvusläve alusel (1 punkt objekti kohta)"
+            },
+            {
+              "label": "Osaline skoor kattuvusprotsendi järgi (100 punkti objekti kohta)"
+            }
+          ]
+        },
+        {
+          "label": "Kattuvuslävi (%)",
+          "description": "Vähim kattuvus, millest alates loetakse objekt läviskoorimisel õigeks."
+        },
+        {
+          "label": "Tolerants",
+          "description": "Lubatud koridori laius joonte ümber ja raadius punktide ümber protsendina pildi laiusest."
+        },
+        {
+          "label": "Luba nupp „Proovi uuesti“"
+        },
+        {
+          "label": "Luba nupp „Õige lahendus“"
+        },
+        {
+          "label": "„Õige lahendus\" korral kuvatakse",
+          "description": "Mida õppijale lahenduse näitamisel avaldatakse.",
+          "options": [
+            {
+              "label": "Objektid ja kohanimed"
+            },
+            {
+              "label": "Ainult objektid (punktid, jooned, polügoonid)"
+            },
+            {
+              "label": "Ainult kohanimed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Kasutajaliidese tekstid",
+      "fields": [
+        {
+          "label": "Ülesande silt",
+          "default": "Ülesanne @num"
+        },
+        {
+          "label": "Ülesande edenemine",
+          "default": "Joonistatud @done / @total (@type)"
+        },
+        {
+          "label": "Üldine edenemine",
+          "default": "Joonistatud @done / @total"
+        },
+        {
+          "label": "Tüübinimi: punkt",
+          "default": "punkt"
+        },
+        {
+          "label": "Tüübinimi: joon",
+          "default": "joon"
+        },
+        {
+          "label": "Tüübinimi: ala",
+          "default": "ala"
+        },
+        {
+          "label": "Tagasivõtmise nupp",
+          "default": "Võta tagasi"
+        },
+        {
+          "label": "Ülesande tühjendamise nupp",
+          "default": "Tühjenda ülesanne"
+        },
+        {
+          "label": "Kujundi lõpetamise nupp",
+          "default": "Kujund valmis"
+        },
+        {
+          "label": "Kontrollimise nupp",
+          "default": "Kontrolli"
+        },
+        {
+          "label": "Uuesti proovimise nupp",
+          "default": "Proovi uuesti"
+        },
+        {
+          "label": "Lahenduse näitamise nupp",
+          "default": "Õige lahendus"
+        },
+        {
+          "label": "Tulemuse tekst",
+          "default": "Said @score punkti @total-st (@percent%)."
+        },
+        {
+          "label": "Kattuvuse tekst",
+          "default": "@percent% kattuvus"
+        },
+        {
+          "label": "Ülesanded puuduvad",
+          "default": "Ülesandeid pole määratud."
+        },
+        {
+          "label": "Tippe on vähe",
+          "default": "Lisa enne kujundi lõpetamist veel tippe."
+        }
+      ]
+    }
+  ]
+}

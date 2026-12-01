@@ -1,0 +1,376 @@
+.h5p-drawonmap {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #1b2a38;
+}
+.h5p-drawonmap .dom-root {
+  padding: 0.6em;
+}
+.h5p-drawonmap .dom-description {
+  margin-bottom: 0.5em;
+  font-size: 1.25em;
+  font-weight: 600;
+}
+.h5p-drawonmap .dom-empty {
+  padding: 2em 1em;
+  text-align: center;
+  color: #6b7785;
+  font-style: italic;
+}
+.h5p-drawonmap .dom-chips {
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  margin: 0 0 0.35em;
+}
+.h5p-drawonmap .dom-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.35em;
+}
+.h5p-drawonmap .dom-task-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-left: 1.2em;
+  align-self: center;
+}
+.h5p-drawonmap .dom-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  line-height: 1.2;
+  border: 1px solid #b8c5d1;
+  border-radius: 0.7em 0.7em 0 0;
+  background: #e8eef5;
+  padding: 0.55em 0.85em;
+  gap: 0.45em;
+  font-size: 1em;
+  cursor: pointer;
+  color: #4a5a68;
+}
+.h5p-drawonmap .dom-chip-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: #1f6fb5;
+  color: #fff;
+  font-size: 0.82em;
+  font-weight: 600;
+  flex: none;
+}
+.h5p-drawonmap .dom-chip-prog {
+  color: #4a5a68;
+}
+.h5p-drawonmap .dom-chip-counts {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1.5px solid #e8eef5;
+  border-radius: 0.5em;
+  overflow: hidden;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+.h5p-drawonmap .dom-chip-ok {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid #e8eef5;
+  border-radius: 0.5em;
+  background: #deceff66;
+  color: #134ea0;
+  padding: 0.05em 0.4em;
+}
+.h5p-drawonmap .dom-chip-no {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid #e8eef5;
+  border-radius: 0.5em;
+  background: #ffb3b366;
+  color: #bf0000;
+  padding: 0.05em 0.4em;
+}
+.h5p-drawonmap .dom-chip:hover:not(:disabled) {
+  background: #dde6f0;
+}
+.h5p-drawonmap .dom-chip-active {
+  background: #fff;
+  color: #14497c;
+  font-weight: 600;
+  box-shadow: 0 -2px 0 #1f6fb5 inset;
+}
+.h5p-drawonmap .dom-chip-correct {
+  background: #b3ffb7;
+  border-color: #5ba960;
+  color: #2e7d32;
+}
+.h5p-drawonmap .dom-chip-wrong {
+  background: #ffd1d1;
+  border-color: #ff3838;
+  color: #aa1a1a;
+}
+.h5p-drawonmap .dom-chip:disabled {
+  cursor: default;
+}
+.h5p-drawonmap .dom-prompt {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid #c5cdd6;
+  border-radius: 0.7em;
+  border-top-left-radius: 0;
+  background: #f5f7fa;
+  padding: 0.8em 1em;
+  margin: 0 0 0.6em;
+  min-height: 1.4em;
+}
+.h5p-drawonmap .dom-prompt-text:empty,
+.h5p-drawonmap .dom-result:empty {
+  display: none;
+}
+.h5p-drawonmap .dom-prompt-text {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #14497c;
+}
+.h5p-drawonmap .dom-result {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #14497c;
+}
+.h5p-drawonmap .dom-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: 0.5em;
+}
+.h5p-drawonmap .dom-map {
+  position: relative;
+  border: 1px solid #c5cdd6;
+  border-radius: 0.4em;
+  overflow: hidden;
+}
+.h5p-drawonmap .dom-map-inner {
+  position: relative;
+  width: 100%;
+}
+.h5p-drawonmap .dom-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.h5p-drawonmap .dom-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.h5p-drawonmap .dom-shape {
+  stroke-width: 3;
+  pointer-events: none;
+}
+.h5p-drawonmap circle.dom-shape.dom-player {
+  fill: rgba(222, 206, 255, 0.2);
+  stroke: #218de4;
+}
+.h5p-drawonmap polyline.dom-shape.dom-player {
+  fill: none;
+  stroke: #218de4;
+}
+.h5p-drawonmap polygon.dom-shape.dom-player {
+  fill: rgba(222, 206, 255, 0.2);
+  stroke: #218de4;
+}
+.h5p-drawonmap .dom-shape.dom-player-correct,
+.h5p-drawonmap .dom-shape.dom-player-wrong {
+  stroke-width: 4;
+}
+.h5p-drawonmap circle.dom-shape.dom-player-correct {
+  fill: rgba(222, 206, 255, 0.2);
+  stroke: #218de4;
+}
+.h5p-drawonmap polyline.dom-shape.dom-player-correct {
+  fill: none;
+  stroke: #218de4;
+}
+.h5p-drawonmap polygon.dom-shape.dom-player-correct {
+  fill: rgba(222, 206, 255, 0.2);
+  stroke: #218de4;
+}
+.h5p-drawonmap circle.dom-shape.dom-player-wrong {
+  fill: rgba(255, 56, 56, 0.2);
+  stroke: #ff3838;
+}
+.h5p-drawonmap polyline.dom-shape.dom-player-wrong {
+  fill: none;
+  stroke: #ff3838;
+}
+.h5p-drawonmap polygon.dom-shape.dom-player-wrong {
+  fill: rgba(255, 56, 56, 0.2);
+  stroke: #ff3838;
+}
+.h5p-drawonmap circle.dom-shape.dom-solution {
+  fill: rgba(31, 111, 181, 0.6);
+  stroke: #1f6fb5;
+}
+.h5p-drawonmap polyline.dom-shape.dom-solution {
+  fill: none;
+  stroke: #1f6fb5;
+}
+.h5p-drawonmap polygon.dom-shape.dom-solution {
+  fill: rgba(31, 111, 181, 0.12);
+  stroke: #1f6fb5;
+}
+.h5p-drawonmap circle.dom-shape.dom-draft {
+  fill: rgba(222, 206, 255, 0.2);
+  stroke: #218de4;
+}
+.h5p-drawonmap polyline.dom-draft {
+  fill: none;
+  stroke: #218de4;
+  stroke-width: 3;
+  stroke-dasharray: 7 5;
+  pointer-events: none;
+}
+.h5p-drawonmap .dom-draft-vertex {
+  fill: #fff;
+  stroke: #218de4;
+  stroke-width: 2;
+  pointer-events: none;
+}
+.h5p-drawonmap .dom-label-layer {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.h5p-drawonmap .dom-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 1.05em;
+  font-weight: 600;
+  color: #1b2a38;
+  text-align: center;
+  line-height: 1.15;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: -2px -2px 3px #fff, 2px -2px 3px #fff, -2px 2px 3px #fff,
+    2px 2px 3px #fff, 0 0 4px #fff, 0 0 5px #fff;
+}
+.h5p-drawonmap .dom-label-above {
+  transform: translate(-50%, -130%);
+}
+.h5p-drawonmap .dom-progress {
+  color: #4a5a68;
+  font-size: 0.95em;
+}
+.h5p-drawonmap .dom-feedback {
+  margin-top: 0.4em;
+  font-weight: 600;
+}
+.h5p-drawonmap .dom-feedback:empty {
+  display: none;
+  margin: 0;
+}
+.h5p-drawonmap .dom-feedback-neutral {
+  color: #4a5a68;
+  font-weight: 600;
+}
+.h5p-drawonmap .dom-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: 0.6em;
+}
+.h5p-drawonmap .dom-button {
+  border: none;
+  border-radius: 0.5em;
+  font-size: 1em;
+  padding: 0.5em 1.4em;
+  cursor: pointer;
+}
+.h5p-drawonmap .dom-button-primary {
+  background: #1f6fb5;
+  color: #fff;
+}
+.h5p-drawonmap .dom-button-primary:hover {
+  background: #185a93;
+}
+.h5p-drawonmap .dom-button-secondary {
+  background: #e7ecf1;
+  color: #1b2a38;
+  border: 1px solid #c5cdd6;
+}
+.h5p-drawonmap .dom-button-secondary:hover {
+  background: #d8e1ea;
+}
+/* "Paranda joonist": valitud kujund + tippude käepidemed */
+.h5p-drawonmap .dom-shape.dom-selected {
+  stroke-width: 4;
+}
+.h5p-drawonmap .dom-shape.dom-editable {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.h5p-drawonmap .dom-vertex {
+  fill: #fff;
+  stroke: #218de4;
+  stroke-width: 2;
+  pointer-events: auto;
+  cursor: grab;
+}
+.h5p-drawonmap .dom-canvas-help {
+  background: #eef4fb;
+  border-left: 3px solid #1f6fb5;
+  border-radius: 0.3em;
+  padding: 0.5em 0.8em;
+  margin: 0.4em 0 0.6em;
+  font-size: 0.92em;
+  color: #2b3b49;
+  line-height: 1.35;
+}
+.h5p-drawonmap .dom-button:focus-visible {
+  outline: 3px solid #8fc1ec;
+  outline-offset: 2px;
+}
+.h5p-drawonmap .dom-task-progress {
+  font-size: 0.92em;
+  color: #4a5a68;
+  margin: -0.2em 0 0.4em;
+}
+.h5p-drawonmap .dom-prompt p {
+  margin: 0;
+}
+
+.h5p-drawonmap .dom-label-box {
+  background: #ffffff;
+  border: 2px solid #777;
+  border-radius: 0.35em;
+  padding: 0.15em 0.45em;
+  color: #1b2a38;
+  font-weight: 500;
+  text-shadow: none;
+}
+.h5p-drawonmap .dom-label.dom-label-correct {
+  color: #134ea0;
+}
+.h5p-drawonmap .dom-label.dom-label-wrong {
+  color: #bf0000;
+}
+.h5p-drawonmap .dom-label-box.dom-label-correct {
+  border-color: #218de4;
+  color: #134ea0;
+}
+.h5p-drawonmap .dom-label-box.dom-label-wrong {
+  border-color: #d64a4a;
+  color: #bf0000;
+}

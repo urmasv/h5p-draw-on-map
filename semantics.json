@@ -1,0 +1,508 @@
+[
+  {
+    "name": "background",
+    "type": "image",
+    "label": "Background image",
+    "importance": "high",
+    "description": "The map or picture shared by all tasks."
+  },
+  {
+    "name": "imageDisplay",
+    "type": "group",
+    "label": "Background image display",
+    "importance": "low",
+    "fields": [
+      {
+        "name": "widthMode",
+        "type": "select",
+        "label": "Image width",
+        "description": "How wide the background image is shown in the player area.",
+        "options": [
+          {
+            "value": "full",
+            "label": "Full width (100%)"
+          },
+          {
+            "value": "percent",
+            "label": "Percentage of the work area width"
+          },
+          {
+            "value": "pixels",
+            "label": "Fixed width in pixels"
+          }
+        ],
+        "default": "full"
+      },
+      {
+        "name": "widthPercent",
+        "type": "number",
+        "label": "Width (% of work area)",
+        "description": "Used when width mode is 'Percentage'.",
+        "default": 60,
+        "min": 10,
+        "max": 100,
+        "optional": true,
+        "widget": "mapConditional",
+        "condition": {
+          "field": "widthMode",
+          "equals": "percent"
+        }
+      },
+      {
+        "name": "widthPixels",
+        "type": "number",
+        "label": "Width (pixels)",
+        "description": "Used when width mode is 'Fixed width in pixels'.",
+        "default": 800,
+        "min": 100,
+        "max": 4000,
+        "optional": true,
+        "widget": "mapConditional",
+        "condition": {
+          "field": "widthMode",
+          "equals": "pixels"
+        }
+      },
+      {
+        "name": "verticalScroll",
+        "type": "boolean",
+        "label": "Add a vertical scroller",
+        "description": "Limit the image height and let the learner scroll vertically.",
+        "default": false
+      },
+      {
+        "name": "scrollHeight",
+        "type": "number",
+        "label": "Scroller height (pixels)",
+        "description": "Maximum visible height when the vertical scroller is on.",
+        "default": 500,
+        "min": 100,
+        "max": 3000,
+        "optional": true
+      }
+    ]
+  },
+  {
+    "name": "taskDescription",
+    "type": "text",
+    "widget": "html",
+    "label": "Introduction",
+    "importance": "medium",
+    "optional": true,
+    "tags": [
+      "strong",
+      "em",
+      "u",
+      "a",
+      "ul",
+      "ol",
+      "p",
+      "br"
+    ],
+    "description": "Optional introduction shown above all tasks."
+  },
+  {
+    "name": "tasks",
+    "type": "list",
+    "label": "Tasks",
+    "importance": "high",
+    "entity": "task",
+    "min": 1,
+    "field": {
+      "name": "task",
+      "type": "group",
+      "label": "Task",
+      "importance": "high",
+      "fields": [
+        {
+          "name": "instruction",
+          "type": "text",
+          "widget": "html",
+          "label": "Instruction",
+          "importance": "high",
+          "tags": [
+            "strong",
+            "em",
+            "u",
+            "a",
+            "ul",
+            "ol",
+            "p",
+            "br"
+          ],
+          "description": "Shown to the learner when this task is active, e.g. \"Draw the border of the national park\"."
+        },
+        {
+          "name": "appendObjectList",
+          "type": "boolean",
+          "label": "Add object list",
+          "description": "Automatically append the names of this task's included objects (comma-separated) to the instruction. Hidden objects are not listed.",
+          "default": false
+        },
+        {
+          "name": "singleObject",
+          "type": "boolean",
+          "default": false,
+          "widget": "mapConditional",
+          "condition": {
+            "scope": "global",
+            "field": "partsAsOne",
+            "equals": true
+          },
+          "label": "Kujundi lahus olevad osad on üks tervik, üks objekt",
+          "description": "Kõik selle ülesande kujundid (osad) loetakse üheks objektiks (nt mitmest lahus osast koosnev riik)."
+        },
+        {
+          "name": "objectType",
+          "type": "select",
+          "label": "Object type",
+          "importance": "high",
+          "options": [
+            {
+              "value": "point",
+              "label": "Points"
+            },
+            {
+              "value": "line",
+              "label": "Lines"
+            },
+            {
+              "value": "polygon",
+              "label": "Polygons"
+            }
+          ],
+          "default": "point"
+        },
+        {
+          "name": "objects",
+          "type": "text",
+          "widget": "mapAnnotation",
+          "label": "Objects",
+          "importance": "high",
+          "optional": true,
+          "description": "Mark one or more model solutions of the selected type. The learner draws the same number of shapes and is scored by overlap."
+        }
+      ],
+      "expanded": false
+    }
+  },
+  {
+    "name": "behaviour",
+    "type": "group",
+    "label": "Behavioural settings",
+    "importance": "low",
+    "fields": [
+      {
+        "name": "navigation",
+        "type": "select",
+        "label": "Movement between tasks",
+        "description": "Free lets the learner answer the tasks in any order; fixed forces first-to-last order.",
+        "options": [
+          {
+            "value": "free",
+            "label": "Free order"
+          },
+          {
+            "value": "fixed",
+            "label": "Fixed order (first to last)"
+          }
+        ],
+        "default": "free"
+      },
+      {
+        "name": "mapCursor",
+        "type": "select",
+        "label": "Map area cursor",
+        "description": "The mouse cursor shown over the map while answering.",
+        "options": [
+          {
+            "value": "arrow",
+            "label": "Arrow (normal)"
+          },
+          {
+            "value": "crosshair",
+            "label": "Crosshair"
+          }
+        ],
+        "default": "arrow"
+      },
+      {
+        "name": "scoring",
+        "type": "select",
+        "label": "Scoring per object",
+        "options": [
+          {
+            "value": "threshold",
+            "label": "Right/wrong by overlap threshold (1 point per object)"
+          },
+          {
+            "value": "percentage",
+            "label": "Partial score by overlap percentage (100 points per object)"
+          }
+        ],
+        "default": "threshold"
+      },
+      {
+        "name": "threshold",
+        "type": "number",
+        "label": "Overlap threshold (%)",
+        "description": "Minimum overlap for an object to count as correct in threshold scoring.",
+        "default": 60,
+        "min": 10,
+        "max": 95
+      },
+      {
+        "name": "tolerance",
+        "type": "number",
+        "label": "Tolerance",
+        "description": "Width of the accepted corridor around lines and the accepted radius around points, as % of image width.",
+        "default": 3,
+        "min": 0.5,
+        "max": 20,
+        "decimals": 1
+      },
+      {
+        "name": "enableRetry",
+        "type": "boolean",
+        "label": "Enable \"Retry\" button",
+        "default": true
+      },
+      {
+        "name": "enableSolutionsButton",
+        "type": "boolean",
+        "label": "Enable \"Show solution\" button",
+        "default": true
+      },
+      {
+        "name": "solutionShows",
+        "type": "select",
+        "label": "When 'Show solution' is used, display",
+        "description": "What is revealed to the learner when the solution is shown.",
+        "options": [
+          {
+            "value": "both",
+            "label": "Objects and place names"
+          },
+          {
+            "value": "objects",
+            "label": "Only objects (points, lines, polygons)"
+          },
+          {
+            "value": "names",
+            "label": "Only place names"
+          }
+        ],
+        "default": "both"
+      },
+      {
+        "name": "resultsDisplay",
+        "type": "select",
+        "default": "combined",
+        "label": "Tulemuste kuvamine kaardil pärast kontrollimist",
+        "description": "Kas vastaja näeb kõigi ülesannete vastuseid kaardil korraga või iga ülesande vastuseid eraldi.",
+        "options": [
+          {
+            "value": "separate",
+            "label": "Iga ülesande vastuseid eraldi (saab sakkide vahel liikuda)"
+          },
+          {
+            "value": "combined",
+            "label": "Kõikide ülesannete vastuseid koos kaardil"
+          }
+        ]
+      },
+      {
+        "name": "checkMode",
+        "type": "select",
+        "default": "all",
+        "label": "Ülesannete kontrollimine",
+        "description": "Kas õpilane saab kontrollida kõiki ülesandeid korraga või ülesande kaupa.",
+        "options": [
+          {
+            "value": "all",
+            "label": "Kõik ülesanded korraga"
+          },
+          {
+            "value": "perTask",
+            "label": "Ülesande kaupa"
+          }
+        ]
+      },
+      {
+        "name": "partsAsOne",
+        "type": "boolean",
+        "default": false,
+        "label": "Ülesande kujundite lahus osad on üks objekt",
+        "description": "Kui „jah\", saab iga ülesande juures märkida, et selle kõik kujundid moodustavad ühe objekti (nt Malaisia kaks lahus asuvat osa ühe riigina)."
+      },
+      {
+        "name": "allowMandatory",
+        "type": "boolean",
+        "default": false,
+        "label": "Luba kohustuslikud objektid",
+        "description": "„Jah\": iga objekti juures saab määrata, kas see on kohustuslik. Kohustuslik objekt annab punkti; õige mittekohustuslik annab lisapunkti (100% = kohustuslikud + õiged mittekohustuslikud)."
+      },
+      {
+        "name": "labelStyle",
+        "type": "select",
+        "default": "halo",
+        "label": "Siltide (nimede) kuvamise viis kaardil",
+        "description": "„Otse kaardil\" (hägusa kraega tekst) sobib kartograafilisele alusele; „Tekstikastis\" sobib matemaatikale, joonistele ja graafikutele.",
+        "options": [
+          {
+            "value": "halo",
+            "label": "Otse kaardil (hägusa kraega)"
+          },
+          {
+            "value": "box",
+            "label": "Tekstikastis"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "l10n",
+    "type": "group",
+    "label": "User interface texts",
+    "common": true,
+    "fields": [
+      {
+        "name": "taskLabel",
+        "type": "text",
+        "label": "Task label",
+        "default": "Task @num",
+        "widget": "hmaText"
+      },
+      {
+        "name": "taskProgress",
+        "type": "text",
+        "label": "Task progress text",
+        "default": "Drawn @done of @total (@type)",
+        "widget": "hmaText"
+      },
+      {
+        "name": "progress",
+        "type": "text",
+        "label": "Overall progress text",
+        "default": "Drawn @done of @total",
+        "widget": "hmaText"
+      },
+      {
+        "name": "typePoint",
+        "type": "text",
+        "label": "Type name: point",
+        "default": "point",
+        "widget": "hmaText"
+      },
+      {
+        "name": "typeLine",
+        "type": "text",
+        "label": "Type name: line",
+        "default": "line",
+        "widget": "hmaText"
+      },
+      {
+        "name": "typePolygon",
+        "type": "text",
+        "label": "Type name: area",
+        "default": "area",
+        "widget": "hmaText"
+      },
+      {
+        "name": "undo",
+        "type": "text",
+        "label": "Undo button",
+        "default": "Undo",
+        "widget": "hmaText"
+      },
+      {
+        "name": "clear",
+        "type": "text",
+        "label": "Clear task button",
+        "default": "Clear task",
+        "widget": "hmaText"
+      },
+      {
+        "name": "done",
+        "type": "text",
+        "label": "Done button",
+        "default": "Shape done",
+        "widget": "hmaText"
+      },
+      {
+        "name": "check",
+        "type": "text",
+        "label": "Check button",
+        "default": "Check",
+        "widget": "hmaText"
+      },
+      {
+        "name": "retry",
+        "type": "text",
+        "label": "Retry button",
+        "default": "Retry",
+        "widget": "hmaText"
+      },
+      {
+        "name": "showSolution",
+        "type": "text",
+        "label": "Show solution button",
+        "default": "Show solution",
+        "widget": "hmaText"
+      },
+      {
+        "name": "result",
+        "type": "text",
+        "label": "Result text",
+        "default": "You got @score out of @total points (@percent%).",
+        "widget": "hmaText"
+      },
+      {
+        "name": "match",
+        "type": "text",
+        "label": "Match text",
+        "default": "@percent% match",
+        "widget": "hmaText"
+      },
+      {
+        "name": "noObjects",
+        "type": "text",
+        "label": "No tasks message",
+        "default": "No tasks have been defined.",
+        "widget": "hmaText"
+      },
+      {
+        "name": "needMorePoints",
+        "type": "text",
+        "label": "Need more vertices",
+        "default": "Add more vertices before finishing this shape.",
+        "widget": "hmaText"
+      },
+      {
+        "name": "editHelp",
+        "type": "text",
+        "widget": "html",
+        "tags": [
+          "strong",
+          "em",
+          "u",
+          "a",
+          "ul",
+          "ol",
+          "p",
+          "br"
+        ],
+        "label": "„Paranda joonist\" juhend (kaardi kohal)",
+        "default": "Joonista kaardile klõpsides. Joone või polügooni lõpetad topeltklõpsuga (või vajuta nuppu „Valmis\"). Valmis kujundi tippe saad lohistada; serva peale klõpsides lisad uue tipu; paremklõps eemaldab tipu või terve kujundi."
+      },
+      {
+        "name": "viewAnswer",
+        "type": "text",
+        "optional": true,
+        "label": "Nupp „Minu vastus\"",
+        "default": "Minu vastus"
+      }
+    ]
+  }
+]
