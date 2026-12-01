@@ -1,4 +1,4 @@
-# H5P.DrawOnMap 1.6.61
+# H5P.DrawOnMap
 
 [English](#english) · [Eesti](#eesti)
 
